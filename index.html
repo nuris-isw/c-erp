@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dapur Rasa Nusantara – ERP Simulation</title>
+  <meta name="description" content="Simulasi Sistem ERP F&B Terintegrasi: Dashboard Owner, eCommerce, POS Kasir, Kitchen KDS, Inventori FEFO, Purchasing PO, Akuntansi & HPP." />
+  <meta name="theme-color" content="#E4252C" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui'],
+          },
+          colors: {
+            'brand-red':       '#E4252C',
+            'brand-red-light': '#EF3F3C',
+            'dark':            '#010101',
+            'gray-dark':       '#737272',
+            'gray-medium':     '#BCBCBC',
+            'gray-light':      '#DCDBDB',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Global Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <style>
+    /* Utility: hide scrollbar on category tabs */
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     APP SHELL
+     Layout:
+      Mobile  (<768px):  full-width + bottom nav
+      Tablet  (768–1023): sidebar icon-only (64px) + main
+      Desktop (≥1024px): sidebar full (220px) + main
+════════════════════════════════════════════════ -->
+<div id="app">
+
+  <!-- ═══════════════════════════════════════
+       SIDEBAR NAVIGATION (Tablet / Desktop)
+  ════════════════════════════════════════ -->
+  <aside id="sidebar">
+
+    <!-- Logo / Brand -->
+    <div class="px-3 py-5 border-b border-gray-light flex items-center gap-3 flex-shrink-0">
+      <div class="w-10 h-10 rounded-2xl bg-brand-red flex items-center justify-center text-white font-extrabold text-lg flex-shrink-0 shadow-md" id="sidebar-brand-initial">
+        D
+      </div>
+      <div class="hidden lg:block min-w-0">
+        <p class="font-extrabold text-dark text-sm leading-tight truncate" id="sidebar-brand-name">Dapur Rasa Nusantara</p>
+        <p class="text-xs text-gray-dark">ERP Simulation System</p>
+      </div>
+    </div>
+
+    <!-- Nav Items -->
+    <nav class="flex-1 p-2 space-y-1 overflow-y-auto hide-scrollbar">
+
+      <!-- Executive / Owner Section -->
+      <p class="hidden lg:block text-[10px] font-extrabold text-gray-medium uppercase tracking-widest px-3 pt-2 pb-1">Management</p>
+
+      <button class="sidebar-item" data-page="dashboard" onclick="ERP.Nav.go('dashboard')" id="sidebar-dashboard">
+        <span class="s-icon">🏠</span>
+        <span class="s-label">Dashboard Owner</span>
+      </button>
+
+      <!-- Customer Section -->
+      <p class="hidden lg:block text-[10px] font-extrabold text-gray-medium uppercase tracking-widest px-3 pt-3 pb-1">Pelanggan (eCommerce)</p>
+
+      <button class="sidebar-item" data-page="catalog" onclick="ERP.Nav.go('catalog')" id="sidebar-catalog">
+        <span class="s-icon">🍽️</span>
+        <span class="s-label">Katalog Menu</span>
+      </button>
+
+      <button class="sidebar-item relative" data-page="cart" onclick="ERP.Nav.go('cart')" id="sidebar-cart">
+        <span class="s-icon relative">
+          🛒
+          <span data-cart-badge class="badge" style="display:none; top:-6px; right:-8px;">0</span>
+        </span>
+        <span class="s-label">Keranjang</span>
+      </button>
+
+      <!-- Operasional Section -->
+      <p class="hidden lg:block text-[10px] font-extrabold text-gray-medium uppercase tracking-widest px-3 pt-3 pb-1">Kasir & Dapur</p>
+
+      <button class="sidebar-item relative" data-page="pos" onclick="ERP.Nav.go('pos')" id="sidebar-pos">
+        <span class="s-icon">💻</span>
+        <span class="s-label">POS Kasir</span>
+        <span id="sidebar-pos-dot" class="w-2.5 h-2.5 rounded-full bg-brand-red pulse-dot ml-auto hidden lg:block" style="display:none!important"></span>
+      </button>
+
+      <button class="sidebar-item" data-page="kitchen" onclick="ERP.Nav.go('kitchen')" id="sidebar-kitchen">
+        <span class="s-icon">🧑‍🍳</span>
+        <span class="s-label">Dapur / KDS</span>
+      </button>
+
+      <button class="sidebar-item relative" data-page="orders" onclick="ERP.Nav.go('orders')" id="sidebar-orders">
+        <span class="s-icon relative">
+          📋
+          <span id="sidebar-orders-badge" class="badge" style="display:none; top:-6px; right:-8px;">0</span>
+        </span>
+        <span class="s-label">Pesanan Siap</span>
+      </button>
+
+      <!-- Gudang & Keuangan Section -->
+      <p class="hidden lg:block text-[10px] font-extrabold text-gray-medium uppercase tracking-widest px-3 pt-3 pb-1">Gudang & Keuangan</p>
+
+      <button class="sidebar-item" data-page="inventory" onclick="ERP.Nav.go('inventory')" id="sidebar-inventory">
+        <span class="s-icon">🗃️</span>
+        <span class="s-label">Inventori & FEFO</span>
+      </button>
+
+      <button class="sidebar-item" data-page="purchasing" onclick="ERP.Nav.go('purchasing')" id="sidebar-purchasing">
+        <span class="s-icon">🛒</span>
+        <span class="s-label">Purchasing (PO)</span>
+      </button>
+
+      <button class="sidebar-item" data-page="accounting" onclick="ERP.Nav.go('accounting')" id="sidebar-accounting">
+        <span class="s-icon">📊</span>
+        <span class="s-label">Akuntansi & HPP</span>
+      </button>
+
+    </nav>
+
+    <!-- Footer info -->
+    <div class="hidden lg:block p-3 border-t border-gray-light flex-shrink-0 text-center">
+      <p class="text-[11px] font-bold text-dark">ERP Simulation v2.0</p>
+      <p class="text-[10px] text-gray-medium">7 Modul Roles Full Integrated</p>
+    </div>
+  </aside>
+
+  <!-- ═══════════════════════════════════════
+       MAIN CONTENT AREA
+  ════════════════════════════════════════ -->
+  <div id="main-area">
+
+    <!-- Page view: each page module injects its HTML here -->
+    <div id="page-view">
+      <!-- Loaded dynamically by navigation.js + page modules -->
+      <div class="flex items-center justify-center h-full">
+        <div class="text-center">
+          <div class="w-12 h-12 border-4 border-brand-red border-t-transparent rounded-full animate-spin mx-auto mb-3"></div>
+          <p class="text-sm text-gray-dark font-medium">Memuat ERP Simulation…</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         BOTTOM NAV (Mobile only — hidden md+)
+    ═══════════════════════════════════════ -->
+    <nav id="bottom-nav">
+
+      <button class="nav-btn" data-page="dashboard" onclick="ERP.Nav.go('dashboard')" id="nav-dashboard">
+        <span class="n-icon">🏠</span>
+        <span class="n-label">Owner</span>
+        <span class="nav-dot"></span>
+      </button>
+
+      <button class="nav-btn" data-page="catalog" onclick="ERP.Nav.go('catalog')" id="nav-catalog">
+        <span class="n-icon">🍽️</span>
+        <span class="n-label">Menu</span>
+        <span class="nav-dot"></span>
+      </button>
+
+      <button class="nav-btn" data-page="pos" onclick="ERP.Nav.go('pos')" id="nav-pos">
+        <span class="n-icon">💻</span>
+        <span class="n-label">POS</span>
+        <span class="nav-dot"></span>
+      </button>
+
+      <button class="nav-btn" data-page="kitchen" onclick="ERP.Nav.go('kitchen')" id="nav-kitchen">
+        <span class="n-icon">🧑‍🍳</span>
+        <span class="n-label">Dapur</span>
+        <span class="nav-dot"></span>
+      </button>
+
+      <button class="nav-btn" data-page="inventory" onclick="ERP.Nav.go('inventory')" id="nav-inventory">
+        <span class="n-icon">🗃️</span>
+        <span class="n-label">Gudang</span>
+        <span class="nav-dot"></span>
+      </button>
+
+    </nav>
+  </div><!-- /#main-area -->
+
+  <!-- ═══════════════════════════════════════
+       FLOATING CART BUTTON
+  ════════════════════════════════════════ -->
+  <div id="float-cart"
+       onclick="ERP.Nav.go('cart')"
+       title="Lihat Keranjang"
+       role="button"
+       aria-label="Buka keranjang belanja"
+       style="display:none;">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+         stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="9" cy="21" r="1"/>
+      <circle cx="20" cy="21" r="1"/>
+      <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+    </svg>
+    <span data-cart-badge class="badge" style="display:none; top:-6px; right:-6px;">0</span>
+  </div>
+
+</div><!-- /#app -->
+
+<!-- ═══════════════════════════════════════════════
+     JAVASCRIPT — Load order matters:
+     data → state → utils → navigation → pages → app
+════════════════════════════════════════════════ -->
+<script src="js/data.js"></script>
+<script src="js/state.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/pages/dashboard.js"></script>
+<script src="js/pages/catalog.js"></script>
+<script src="js/pages/cart.js"></script>
+<script src="js/pages/pos.js"></script>
+<script src="js/pages/kitchen.js"></script>
+<script src="js/pages/orders.js"></script>
+<script src="js/pages/inventory.js"></script>
+<script src="js/pages/purchasing.js"></script>
+<script src="js/pages/accounting.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
+
