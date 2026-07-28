@@ -317,11 +317,3 @@ ERP.Kitchen = {
     return Math.max(0, Math.floor((Date.now() - startTime) / 60000));
   },
 };
-
-  // ── Elapsed time helper ────────────────────────────────────
-  _elapsedMin(startTime) {
-    if (!startTime) return null;
-    return Math.max(0, Math.floor((Date.now() - startTime) / 60000));
-  },
-};
-
