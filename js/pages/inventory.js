@@ -1,4 +1,4 @@
-﻿/**
+/**
  * pages/inventory.js — Page: Manajemen Inventori & Bahan Baku (Manajer Gudang)
  *
  * Responsibilities:
@@ -24,11 +24,11 @@ ERP.Inventory = {
     <div class="page-header">
       <div class="flex items-center justify-between flex-wrap gap-2">
         <div>
-          <p class="text-xs text-gray-dark font-medium">Manajemen Gudang & FEFO</p>
-          <h2 class="text-xl font-extrabold text-dark">Stok Bahan Baku (Inventory)</h2>
+          <p class="text-xs text-gray-dark font-medium">Manajemen Persediaan</p>
+          <h2 class="text-xl font-extrabold text-dark">Persediaan Bahan Baku</h2>
         </div>
         <button id="btn-open-opname" class="btn-primary px-4 py-2 text-xs font-bold rounded-xl flex items-center gap-1.5 shadow-sm">
-          <span>✏️</span> Stock Opname / Adjust
+          <span>✏️</span> Stock Opname
         </button>
       </div>
     </div>
@@ -44,9 +44,9 @@ ERP.Inventory = {
           <p class="text-xs text-gray-dark font-medium mt-0.5">jenis bahan baku</p>
         </div>
         <div class="stat-card">
-          <p class="text-xs text-gray-dark font-medium">Stok Kritis (Low Stock)</p>
+          <p class="text-xs text-gray-dark font-medium">Stok Rendah</p>
           <p id="inv-low-stock-cnt" class="text-xl font-extrabold text-red-600 mt-1">0</p>
-          <p class="text-xs text-red-500 font-semibold mt-0.5">Perlu Reorder</p>
+          <p class="text-xs text-red-500 font-semibold mt-0.5">Perlu Pengadaan</p>
         </div>
         <div class="stat-card">
           <p class="text-xs text-gray-dark font-medium">Nilai Total Persediaan</p>
@@ -63,8 +63,8 @@ ERP.Inventory = {
       <!-- Main inventory table -->
       <div class="card overflow-hidden">
         <div class="p-4 border-b border-gray-light flex items-center justify-between flex-wrap gap-2">
-          <h3 class="font-bold text-dark text-sm">Daftar Bahan Baku & Tanggal Kedaluwarsa</h3>
-          <span class="text-xs text-gray-dark bg-gray-50 px-2.5 py-1 rounded-lg border border-gray-light">Urutan FEFO (Exp Terdekat)</span>
+          <h3 class="font-bold text-dark text-sm">Daftar Bahan Baku dan Tanggal Kedaluwarsa</h3>
+          <span class="text-xs text-gray-dark bg-gray-50 px-2.5 py-1 rounded-lg border border-gray-light">Metode FEFO</span>
         </div>
         <div class="overflow-x-auto">
           <table class="orders-table">
@@ -74,7 +74,7 @@ ERP.Inventory = {
                 <th>Nama Bahan Baku</th>
                 <th>Stok Saat Ini</th>
                 <th>Stok Minimum</th>
-                <th>Kedaluwarsa (FEFO)</th>
+                <th>Kedaluwarsa</th>
                 <th>Status</th>
                 <th>Harga Dasar / Satuan</th>
               </tr>
@@ -86,7 +86,7 @@ ERP.Inventory = {
 
       <!-- Bill of Materials (BoM) Reference Section -->
       <div class="card p-4">
-        <h3 class="font-bold text-dark text-sm mb-3">Formula BoM (Bill of Materials) Per Menu</h3>
+        <h3 class="font-bold text-dark text-sm mb-3">Formula Bahan Baku Per Menu</h3>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3" id="bom-cards-grid"></div>
       </div>
 
@@ -98,7 +98,7 @@ ERP.Inventory = {
       <div class="bg-white rounded-2xl max-w-md w-full p-5 flex flex-col shadow-2xl">
         <div class="flex justify-between items-center pb-3 border-b border-gray-light">
           <div>
-            <h3 class="font-extrabold text-lg text-dark">Stock Opname Manual</h3>
+            <h3 class="font-extrabold text-lg text-dark">Stock Opname</h3>
             <p class="text-xs text-gray-dark">Sesuaikan fisik stok di gudang</p>
           </div>
           <button id="btn-close-opname" class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center font-bold text-gray-dark hover:bg-gray-200">✕</button>
@@ -120,7 +120,7 @@ ERP.Inventory = {
 
         <div class="pt-2 border-t border-gray-light flex justify-end gap-2">
           <button id="btn-cancel-opname" class="px-4 py-2 text-xs font-bold rounded-xl border border-gray-light text-gray-dark">Batal</button>
-          <button id="btn-submit-opname" class="btn-primary px-5 py-2 text-xs font-bold rounded-xl">Update Stok</button>
+          <button id="btn-submit-opname" class="btn-primary px-5 py-2 text-xs font-bold rounded-xl">Simpan Perubahan</button>
         </div>
       </div>
     </div>`;

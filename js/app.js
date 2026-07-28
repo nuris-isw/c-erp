@@ -79,7 +79,7 @@ ERP.App = {
       ERP.STATE.journalEntries.push({
         id: `JRN-${String(ERP.STATE.journalEntries.length + 1).padStart(3, '0')}`,
         date: `${ERP.Utils.dateToday()} ${ERP.Utils.timeNow()}`,
-        desc: `Penjualan Online (${ERP.Utils.formatOrderId(orderId)})`,
+        desc: `Penjualan Daring (${ERP.Utils.formatOrderId(orderId)})`,
         debitAccount: 'Kas / Bank',
         creditAccount: 'Pendapatan Penjualan',
         amount: total,
@@ -102,7 +102,7 @@ ERP.App = {
 
       // Show success notification then navigate to POS
       ERP.Utils.showToast(
-        `Pesanan ${ERP.Utils.formatOrderId(orderId)} berhasil! Lihat POS.`,
+        `Pesanan ${ERP.Utils.formatOrderId(orderId)} berhasil diproses.`,
         '🎉'
       );
       setTimeout(() => ERP.Nav.go('pos'), 900);
@@ -114,7 +114,7 @@ ERP.App = {
    * @param {Array<{id:number, qty:number}>} cartItems
    * @param {string} note
    */
-  processWalkInOrder(cartItems, note = 'Walk-in Kasir') {
+  processWalkInOrder(cartItems, note = 'Kasir Restoran') {
     if (!cartItems || cartItems.length === 0) return false;
 
     // Check stock
@@ -142,7 +142,7 @@ ERP.App = {
       items,
       total,
       deliveryType: 'pickup',
-      note: note || 'Walk-in Kasir',
+      note: note || 'Kasir Restoran',
       time: ERP.Utils.timeNow(),
       status: 'new',
       startTime: null,
@@ -159,14 +159,14 @@ ERP.App = {
     ERP.STATE.journalEntries.push({
       id: `JRN-${String(ERP.STATE.journalEntries.length + 1).padStart(3, '0')}`,
       date: `${ERP.Utils.dateToday()} ${ERP.Utils.timeNow()}`,
-      desc: `Penjualan Kasir Walk-in (${ERP.Utils.formatOrderId(orderId)})`,
+      desc: `Penjualan Kasir Restoran (${ERP.Utils.formatOrderId(orderId)})`,
       debitAccount: 'Kas Kasir',
       creditAccount: 'Pendapatan Penjualan',
       amount: total,
       type: 'sales'
     });
 
-    ERP.Utils.showToast(`Pesanan Kasir ${ERP.Utils.formatOrderId(orderId)} Dibuat! 🧾`, '✅');
+    ERP.Utils.showToast(`Pesanan ${ERP.Utils.formatOrderId(orderId)} berhasil dibuat.`, '✅');
     return true;
   },
 

@@ -1,6 +1,6 @@
 /**
- * data.js — Static data definitions
- * Menu data, image URLs, and chart seed data.
+ * data.js: Master Data Sistem ERP
+ * Data menu, persediaan bahan baku, pemasok, dan grafik.
  */
 
 window.ERP = window.ERP || {};
@@ -22,7 +22,7 @@ ERP.DATA = {
   /** @type {Array<{id:number,name:string,cat:string,price:number,img:string,stock:number,desc:string}>} */
   MENU: [],
 
-  /** Hourly sales seed data (08:00 – 19:00, 12 slots) */
+  /** Hourly sales seed data (08:00 - 19:00) */
   HOURLY: [8, 22, 38, 55, 70, 62, 90, 78, 65, 50, 35, 20],
 
   /** Delivery fee in IDR */
@@ -137,7 +137,7 @@ ERP.DATA.MENU = [
     img: ERP.DATA.IMG.nasgor,
   },
   {
-    id: 3, cat: 'makanan', stock: 0, price: 22000, // ← Stok habis (demo)
+    id: 3, cat: 'makanan', stock: 0, price: 22000,
     name: 'Nasi Goreng Kampung',
     desc: 'Resep tradisional dengan bumbu pedesaan asli',
     img: ERP.DATA.IMG.nasgor,

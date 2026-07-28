@@ -1,4 +1,4 @@
-﻿# Rencana Pengembangan — Simulasi ERP F&B
+# Rencana Pengembangan — Simulasi ERP F&B
 ### Dapur Rasa Nusantara — Prototype v2.0 (Full Simulation)
 
 > Berkas ini berfungsi sebagai **catatan hidup** progres pengembangan prototipe simulasi ERP.
@@ -142,3 +142,14 @@
 - [x] Responsivitas teruji: mobile (< 768px), tablet (768–1023px), desktop (≥ 1024px)
 - [x] `audit.md` diperbarui dengan hasil akhir 100% tercover
 - [x] Meta description & App Shell di `index.html` diperbarui mencakup 7 modul
+
+---
+
+## Fase 8 — Penyesuaian Bahasa & Label Production-Ready ✅ *Selesai*
+
+> Pemeriksaan dan penyempurnaan seluruh label UI, nama, dan teks proyek ke standar produksi perusahaan.
+
+- [x] Re-labeling istilah formal perusahaan Bahasa Indonesia di seluruh halaman UI
+- [x] Penghapusan karakter strip khas AI (`—`) di seluruh header, modal, dan pesan toast
+- [x] Penghapusan penyebutan berkas referensi markdown (`flow.md`, `audit.md`, `task.md`), tag versi (`v1.0`), dan kata penjelas simulasi
+- [x] Pembersihan kata bantu informal dan teks placeholder pada seluruh modul (Dashboard, Katalog, Keranjang, POS, Dapur, Pesanan, Inventori, Purchasing, Akuntansi)

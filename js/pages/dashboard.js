@@ -1,4 +1,4 @@
-﻿/**
+/**
  * pages/dashboard.js — Page: Management Dashboard (Role: Owner / Direksi)
  *
  * Responsibilities:
@@ -22,12 +22,12 @@ ERP.Dashboard = {
     <div class="page-header">
       <div class="flex items-center justify-between flex-wrap gap-2">
         <div>
-          <p class="text-xs text-gray-dark font-medium">Pusat Kendali Eksekutif (Management Dashboard)</p>
-          <h1 class="text-xl font-extrabold text-dark">Executive Overview — ${ERP.DATA.BRAND.name}</h1>
+          <p class="text-xs text-gray-dark font-medium">Pusat Kendali Manajerial</p>
+          <h1 class="text-xl font-extrabold text-dark">Ringkasan Eksekutif ${ERP.DATA.BRAND.name}</h1>
         </div>
         <div class="flex items-center gap-2">
           <span class="bg-brand-red text-white text-xs font-extrabold px-3 py-1.5 rounded-xl shadow-sm">
-            👑 Role: Owner / Direksi
+            Direksi & Manajemen
           </span>
         </div>
       </div>
@@ -41,32 +41,32 @@ ERP.Dashboard = {
         <div class="stat-card border-l-4 border-l-brand-red">
           <p class="text-xs text-gray-dark font-medium">Total Omzet Penjualan</p>
           <p id="dash-omzet" class="text-xl font-extrabold text-dark mt-1">Rp 0</p>
-          <p class="text-xs text-green-600 font-semibold mt-0.5">▲ Real-time terintegrasi</p>
+          <p class="text-xs text-green-600 font-semibold mt-0.5">Terintegrasi Otomatis</p>
         </div>
         <div class="stat-card border-l-4 border-l-green-500">
           <p class="text-xs text-gray-dark font-medium">Laba Bersih Estimasi</p>
           <p id="dash-net-profit" class="text-xl font-extrabold text-green-700 mt-1">Rp 0</p>
-          <p class="text-xs text-gray-dark font-medium mt-0.5">Setelah HPP & Service</p>
+          <p class="text-xs text-gray-dark font-medium mt-0.5">Setelah HPP dan Layanan</p>
         </div>
         <div class="stat-card border-l-4 border-l-amber-500">
-          <p class="text-xs text-gray-dark font-medium">Bahan Baku Low-Stock</p>
+          <p class="text-xs text-gray-dark font-medium">Bahan Baku Stok Rendah</p>
           <p id="dash-low-stock" class="text-xl font-extrabold text-amber-800 mt-1">0 SKU</p>
           <p class="text-xs text-amber-700 font-semibold mt-0.5">Perlu perhatian</p>
         </div>
         <div class="stat-card border-l-4 border-l-blue-500">
-          <p class="text-xs text-gray-dark font-medium">Total Transaksi Sesi</p>
+          <p class="text-xs text-gray-dark font-medium">Total Transaksi</p>
           <p id="dash-total-orders" class="text-xl font-extrabold text-dark mt-1">0</p>
-          <p class="text-xs text-gray-dark font-medium mt-0.5">Online & Walk-in</p>
+          <p class="text-xs text-gray-dark font-medium mt-0.5">Daring dan Kasir</p>
         </div>
       </div>
 
-      <!-- Radar Peringatan Dini Operasional (Early Problem Detection) -->
+      <!-- Indikator Pengawasan Operasional -->
       <div class="card p-4 space-y-3">
         <div class="flex justify-between items-center">
           <h3 class="font-extrabold text-dark text-sm flex items-center gap-2">
-            <span>🛡️</span> Radar Peringatan Dini Operasional (Operational Radar)
+            <span>🛡️</span> Indikator Pengawasan Operasional
           </h3>
-          <span class="text-xs text-gray-dark bg-gray-50 px-2.5 py-1 rounded-lg border border-gray-light">Deteksi Otomatis ERP</span>
+          <span class="text-xs text-gray-dark bg-gray-50 px-2.5 py-1 rounded-lg border border-gray-light">Sistem Pengawasan</span>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3" id="dash-radar-grid"></div>
       </div>
@@ -76,7 +76,7 @@ ERP.Dashboard = {
 
         <!-- Live Pipeline Status -->
         <div class="card p-4 lg:flex-1 space-y-3">
-          <h3 class="font-bold text-dark text-sm">Status Pipeline Operasional Real-Time</h3>
+          <h3 class="font-bold text-dark text-sm">Status Alur Operasional</h3>
           <div class="grid grid-cols-3 gap-3 text-center">
             <div class="bg-red-50 border border-red-200 rounded-xl p-3">
               <p class="text-xs text-red-700 font-semibold">Antrian Dapur</p>
@@ -86,7 +86,7 @@ ERP.Dashboard = {
             <div class="bg-amber-50 border border-amber-200 rounded-xl p-3">
               <p class="text-xs text-amber-800 font-semibold">Siap Diambil</p>
               <p id="pipe-ready" class="text-2xl font-extrabold text-amber-800 mt-1">0</p>
-              <p class="text-[10px] text-gray-dark mt-0.5">Menunggu pickup</p>
+              <p class="text-[10px] text-gray-dark mt-0.5">Menunggu pengambilan</p>
             </div>
             <div class="bg-green-50 border border-green-200 rounded-xl p-3">
               <p class="text-xs text-green-800 font-semibold">Selesai/Diserahkan</p>
@@ -96,28 +96,28 @@ ERP.Dashboard = {
           </div>
         </div>
 
-        <!-- Role POV Quick Jump Buttons -->
+        <!-- Quick Jump Buttons -->
         <div class="card p-4 lg:w-80 lg:flex-shrink-0 space-y-3 mt-4 lg:mt-0">
-          <h3 class="font-bold text-dark text-sm">Pintas POV Role ERP</h3>
-          <p class="text-xs text-gray-dark">Klik untuk berpindah ke tampilan perspektif masing-masing role:</p>
+          <h3 class="font-bold text-dark text-sm">Navigasi Modul Terintegrasi</h3>
+          <p class="text-xs text-gray-dark">Akses cepat ke setiap modul operasional:</p>
           <div class="space-y-1.5 text-xs">
             <button onclick="ERP.Nav.go('catalog')" class="w-full text-left p-2 rounded-xl bg-gray-50 hover:bg-gray-100 font-semibold text-dark flex items-center justify-between border border-gray-100">
-              <span>🍽️ POV Pelanggan (eCommerce)</span> ➔
+              <span>🍽️ Katalog Menu Daring</span> ➔
             </button>
             <button onclick="ERP.Nav.go('pos')" class="w-full text-left p-2 rounded-xl bg-gray-50 hover:bg-gray-100 font-semibold text-dark flex items-center justify-between border border-gray-100">
-              <span>💻 POV Kasir / Admin (POS)</span> ➔
+              <span>💻 POS Kasir Restoran</span> ➔
             </button>
             <button onclick="ERP.Nav.go('kitchen')" class="w-full text-left p-2 rounded-xl bg-gray-50 hover:bg-gray-100 font-semibold text-dark flex items-center justify-between border border-gray-100">
-              <span>🧑‍🍳 POV Tim Dapur (KDS & BoM)</span> ➔
+              <span>🧑‍🍳 Kitchen Display System</span> ➔
             </button>
             <button onclick="ERP.Nav.go('inventory')" class="w-full text-left p-2 rounded-xl bg-gray-50 hover:bg-gray-100 font-semibold text-dark flex items-center justify-between border border-gray-100">
-              <span>🗃️ POV Gudang (FEFO Inventory)</span> ➔
+              <span>🗃️ Manajemen Persediaan</span> ➔
             </button>
             <button onclick="ERP.Nav.go('purchasing')" class="w-full text-left p-2 rounded-xl bg-gray-50 hover:bg-gray-100 font-semibold text-dark flex items-center justify-between border border-gray-100">
-              <span>🛒 POV Purchasing (Vendor PO)</span> ➔
+              <span>🛒 Pengadaan Barang Supplier</span> ➔
             </button>
             <button onclick="ERP.Nav.go('accounting')" class="w-full text-left p-2 rounded-xl bg-gray-50 hover:bg-gray-100 font-semibold text-dark flex items-center justify-between border border-gray-100">
-              <span>📊 POV Akuntan (Laba Rugi)</span> ➔
+              <span>📊 Laporan Keuangan</span> ➔
             </button>
           </div>
         </div>
@@ -125,7 +125,7 @@ ERP.Dashboard = {
       </div>
 
       <div class="h-4"></div>
-    </div>`;
+    </div>`;`;
   },
 
   // ── Render ─────────────────────────────────────────────────

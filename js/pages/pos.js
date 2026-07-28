@@ -17,12 +17,12 @@ ERP.POS = {
     <div class="page-header">
       <div class="flex items-center justify-between flex-wrap gap-2">
         <div>
-          <p class="text-xs text-gray-dark font-medium">Dashboard Admin & Kasir</p>
+          <p class="text-xs text-gray-dark font-medium">Kasir Restoran</p>
           <h2 class="text-xl font-extrabold text-dark">POS Kasir</h2>
         </div>
         <div class="flex items-center gap-3">
           <button id="btn-open-walkin" class="btn-primary px-4 py-2 text-xs font-bold rounded-xl flex items-center gap-1.5 shadow-sm">
-            <span>➕</span> Transaksi Walk-in
+            <span>➕</span> Transaksi Langsung
           </button>
           <div class="text-right hidden sm:block">
             <p class="text-xs text-gray-dark font-medium" id="pos-date"></p>
@@ -41,7 +41,7 @@ ERP.POS = {
           <p class="text-xs text-gray-dark font-medium">Omzet Hari Ini</p>
           <p id="pos-omzet" class="text-xl font-extrabold text-dark mt-1">Rp 0</p>
           <p class="text-xs text-green-600 font-semibold mt-0.5 flex items-center gap-0.5">
-            <span>▲</span> Real-time Terintegrasi
+            <span>▲</span> Terintegrasi
           </p>
         </div>
         <div class="stat-card">
@@ -50,7 +50,7 @@ ERP.POS = {
           <p class="text-xs text-gray-dark font-medium mt-0.5">transaksi</p>
         </div>
         <div class="stat-card">
-          <p class="text-xs text-gray-dark font-medium">Avg. Order Value</p>
+          <p class="text-xs text-gray-dark font-medium">Nilai Rata-rata Pesanan</p>
           <p id="pos-avg" class="text-xl font-extrabold text-dark mt-1">Rp 0</p>
           <p class="text-xs text-gray-dark font-medium mt-0.5">per transaksi</p>
         </div>
@@ -82,7 +82,7 @@ ERP.POS = {
 
         <!-- Top selling -->
         <div class="card p-4 mt-4 lg:mt-0 lg:w-80 lg:flex-shrink-0">
-          <p class="font-bold text-sm text-dark mb-3">Menu Terlaris (Real-time)</p>
+          <p class="font-bold text-sm text-dark mb-3">Menu Terlaris</p>
           <div class="space-y-3" id="pos-top-menu"></div>
         </div>
       </div>
@@ -104,10 +104,10 @@ ERP.POS = {
       <div class="bg-white rounded-2xl max-w-lg w-full p-5 max-h-[90vh] flex flex-col shadow-2xl">
         <div class="flex justify-between items-center pb-3 border-b border-gray-light">
           <div>
-            <h3 class="font-extrabold text-lg text-dark">Input Pesanan Walk-in Kasir</h3>
-            <p class="text-xs text-gray-dark">Pilih menu langsung untuk pembeli di tempat</p>
+            <h3 class="font-extrabold text-lg text-dark">Transaksi Kasir</h3>
+            <p class="text-xs text-gray-dark">Pilih menu untuk pesanan tempat</p>
           </div>
-          <button id="btn-close-walkin" class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center font-bold text-gray- dark hover:bg-gray-200">✕</button>
+          <button id="btn-close-walkin" class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center font-bold text-gray-dark hover:bg-gray-200">✕</button>
         </div>
 
         <div class="flex-1 overflow-y-auto py-3 space-y-2" id="walkin-menu-list">
@@ -123,7 +123,7 @@ ERP.POS = {
           </div>
 
           <button id="btn-submit-walkin" class="btn-primary w-full py-3 text-sm rounded-xl font-bold">
-            🧾 Cetak Struk & Kirim ke Dapur
+            🧾 Cetak Struk dan Proses
           </button>
         </div>
       </div>
@@ -221,7 +221,7 @@ ERP.POS = {
     const max  = Math.max(...data);
     chart.innerHTML = data.map((v, i) => {
       const pct = Math.round((v / max) * 100);
-      return `<div class="chart-bar-item" style="height:${pct}%" title="${['08','09','10','11','12','13','14','15','16','17','18','19'][i]}:00 — ${v} pesanan"></div>`;
+      return `<div class="chart-bar-item" style="height:${pct}%" title="${['08','09','10','11','12','13','14','15','16','17','18','19'][i]}:00: ${v} pesanan"></div>`;
     }).join('');
   },
 
@@ -336,7 +336,7 @@ ERP.POS = {
           <p class="text-xs text-gray-dark mt-0.5">
             ${o.items.length} jenis · ${ERP.Utils.totalQty(o.items)} item ·
             ${o.time} ·
-            ${o.deliveryType === 'delivery' ? '🛵 Delivery' : '🏪 Pickup'}
+            ${o.deliveryType === 'delivery' ? '🛵 Layanan Antar' : '🏪 Ambil Sendiri'}
           </p>
           <p class="text-sm font-extrabold text-dark mt-0.5">${ERP.Utils.rupiah(o.total)}</p>
         </div>

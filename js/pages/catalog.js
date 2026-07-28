@@ -26,7 +26,7 @@ ERP.Catalog = {
     <div class="page-header">
       <div class="flex items-center justify-between mb-1">
         <div>
-          <p class="text-xs text-gray-dark font-medium">Selamat datang 👋</p>
+          <p class="text-xs text-gray-dark font-medium">Katalog Penjualan</p>
           <h1 class="text-xl font-extrabold text-dark leading-tight">${ERP.DATA.BRAND.name}</h1>
           <p class="text-xs text-gray-dark">${ERP.DATA.BRAND.tagline}</p>
         </div>
@@ -40,7 +40,7 @@ ERP.Catalog = {
         <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-medium pointer-events-none">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         </span>
-        <input id="search-input" type="text" placeholder="Cari menu favoritmu…"
+        <input id="search-input" type="text" placeholder="Cari nama atau deskripsi menu..."
           class="w-full pl-9 pr-3 py-2.5 rounded-xl bg-gray-50 border border-gray-light text-sm focus:outline-none focus:border-brand-red transition" />
       </div>
 
@@ -57,9 +57,9 @@ ERP.Catalog = {
     <div class="page-body">
       <div id="menu-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4"></div>
       <div id="empty-state" class="hidden text-center py-20">
-        <div class="text-5xl mb-3">😔</div>
+        <div class="text-5xl mb-3">🔍</div>
         <p class="font-bold text-dark text-lg">Menu tidak ditemukan</p>
-        <p class="text-sm text-gray-dark mt-1">Coba kata kunci lain</p>
+        <p class="text-sm text-gray-dark mt-1">Gunakan kata kunci pencarian lainnya</p>
       </div>
       <div class="h-20 md:h-4"></div>
     </div>`;

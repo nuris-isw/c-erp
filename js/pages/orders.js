@@ -151,7 +151,7 @@ ERP.Orders = {
           </div>
           <p class="text-xs text-gray-dark mt-0.5">
             ${o.time} ·
-            ${o.deliveryType === 'delivery' ? '🛵 Delivery' : '🏪 Pickup'}
+            ${o.deliveryType === 'delivery' ? '🛵 Layanan Antar' : '🏪 Ambil Sendiri'}
           </p>
           <p class="text-sm text-dark font-medium mt-1 leading-relaxed">
             ${o.items.map(i => `${i.name} ×${i.qty}`).join(' • ')}
@@ -185,7 +185,7 @@ ERP.Orders = {
       </td>
       <td>
         <span class="text-sm ${o.deliveryType === 'delivery' ? 'text-blue-600' : 'text-gray-dark'} font-medium">
-          ${o.deliveryType === 'delivery' ? '🛵 Delivery' : '🏪 Pickup'}
+          ${o.deliveryType === 'delivery' ? '🛵 Layanan Antar' : '🏪 Ambil Sendiri'}
         </span>
       </td>
       <td><span class="text-sm text-gray-dark">${o.time}</span></td>
@@ -200,7 +200,7 @@ ERP.Orders = {
           ? `<button class="btn-success px-4 py-2 text-sm rounded-lg" data-handover-id="${o.id}">
                🤝 Serahkan
              </button>`
-          : `<span class="text-xs text-gray-dark font-medium">—</span>`
+          : `<span class="text-xs text-gray-dark font-medium">Selesai</span>`
         }
       </td>
     </tr>`).join('');

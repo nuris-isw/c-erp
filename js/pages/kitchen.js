@@ -28,8 +28,8 @@ ERP.Kitchen = {
     <div class="page-header">
       <div class="flex items-center justify-between flex-wrap gap-2">
         <div>
-          <p class="text-xs text-gray-dark font-medium">Sistem Tampilan Dapur (KDS)</p>
-          <h2 class="text-xl font-extrabold text-dark">Kitchen Display</h2>
+          <p class="text-xs text-gray-dark font-medium">Antrian Dapur</p>
+          <h2 class="text-xl font-extrabold text-dark">Kitchen Display System</h2>
         </div>
         <div class="flex items-center gap-3">
           <button id="btn-open-damage" class="bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition">
@@ -72,7 +72,7 @@ ERP.Kitchen = {
         <div class="flex justify-between items-center pb-3 border-b border-gray-light">
           <div>
             <h3 class="font-extrabold text-lg text-dark">Laporkan Bahan Baku Rusak</h3>
-            <p class="text-xs text-gray-dark">Potong stok inventori akibat kadaluarsa/rusak</p>
+            <p class="text-xs text-gray-dark">Pengurangan stok persediaan bahan rusak</p>
           </div>
           <button id="btn-close-damage" class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center font-bold text-gray-dark hover:bg-gray-200">✕</button>
         </div>
@@ -91,14 +91,14 @@ ERP.Kitchen = {
           </div>
 
           <div>
-            <label class="text-xs font-bold text-dark block mb-1">Keterangan / Alasan</label>
-            <input type="text" id="damage-reason-input" placeholder="Misal: Bau busuk, expired, kemasan bocor" class="w-full text-xs p-2.5 rounded-xl border border-gray-light focus:outline-none focus:border-brand-red" />
+            <label class="text-xs font-bold text-dark block mb-1">Keterangan Alasan</label>
+            <input type="text" id="damage-reason-input" placeholder="Contoh: Kemasan rusak, busuk, kedaluwarsa" class="w-full text-xs p-2.5 rounded-xl border border-gray-light focus:outline-none focus:border-brand-red" />
           </div>
         </div>
 
         <div class="pt-2 border-t border-gray-light flex justify-end gap-2">
           <button id="btn-cancel-damage" class="px-4 py-2 text-xs font-bold rounded-xl border border-gray-light text-gray-dark">Batal</button>
-          <button id="btn-submit-damage" class="btn-primary px-5 py-2 text-xs font-bold rounded-xl">Simpan Report</button>
+          <button id="btn-submit-damage" class="btn-primary px-5 py-2 text-xs font-bold rounded-xl">Simpan Laporan</button>
         </div>
       </div>
     </div>`;
@@ -148,7 +148,7 @@ ERP.Kitchen = {
           reason
         });
 
-        ERP.Utils.showToast(`Report tersimpan! Stok ${mat.name} berkurang ${qty} ${mat.unit}`, '⚠️');
+        ERP.Utils.showToast(`Laporan tersimpan. Stok ${mat.name} berkurang ${qty} ${mat.unit}`, '⚠️');
         modal?.classList.add('hidden');
       }
     });
@@ -193,7 +193,7 @@ ERP.Kitchen = {
       queue.innerHTML = `
       <div class="col-span-full text-center py-24">
         <div class="text-6xl mb-4">🧑‍🍳</div>
-        <p class="font-bold text-dark text-xl">Dapur Bersih!</p>
+        <p class="font-bold text-dark text-xl">Tidak Ada Antrian Masak</p>
         <p class="text-sm text-gray-dark mt-2">Semua pesanan telah selesai diproses</p>
       </div>`;
       return;
@@ -216,7 +216,7 @@ ERP.Kitchen = {
           <p class="font-extrabold text-dark text-lg">${ERP.Utils.formatOrderId(o.id)}</p>
           <p class="text-xs text-gray-dark mt-0.5">
             ${o.time} ·
-            ${o.deliveryType === 'delivery' ? '🛵 Delivery' : '🏪 Pickup'}
+            ${o.deliveryType === 'delivery' ? '🛵 Layanan Antar' : '🏪 Ambil Sendiri'}
           </p>
         </div>
         <div class="flex flex-col items-end gap-1">
@@ -251,7 +251,7 @@ ERP.Kitchen = {
              🔥 Mulai Masak
            </button>`
         : `<button class="btn-success w-full py-4 text-base rounded-xl" data-finish-id="${o.id}">
-             ✅ Selesai Masak & Potong BoM
+             ✅ Selesai Masak
            </button>`
       }
     </div>`;
@@ -308,8 +308,15 @@ ERP.Kitchen = {
 
     this.render();
     ERP.Orders.updateBadge();
-    ERP.Utils.showToast(`${ERP.Utils.formatOrderId(orderId)} siap! Stok BoM terpotong. 🎉`, '✅');
+    ERP.Utils.showToast(`Pesanan ${ERP.Utils.formatOrderId(orderId)} selesai dimasak.`, '✅');
   },
+
+  // ── Elapsed time helper ────────────────────────────────────
+  _elapsedMin(startTime) {
+    if (!startTime) return null;
+    return Math.max(0, Math.floor((Date.now() - startTime) / 60000));
+  },
+};
 
   // ── Elapsed time helper ────────────────────────────────────
   _elapsedMin(startTime) {

@@ -1,4 +1,4 @@
-﻿/**
+/**
  * pages/accounting.js — Page: Modul Keuangan & Akuntansi (Akuntan)
  *
  * Responsibilities:
@@ -23,11 +23,11 @@ ERP.Accounting = {
     <div class="page-header">
       <div class="flex items-center justify-between flex-wrap gap-2">
         <div>
-          <p class="text-xs text-gray-dark font-medium">Laporan Keuangan & Pembukuan (Accounting)</p>
-          <h2 class="text-xl font-extrabold text-dark">Akuntansi, HPP & Laba Rugi</h2>
+          <p class="text-xs text-gray-dark font-medium">Laporan Keuangan dan Pembukuan</p>
+          <h2 class="text-xl font-extrabold text-dark">Akuntansi dan Laba Rugi</h2>
         </div>
         <div class="text-xs text-gray-dark bg-gray-50 border border-gray-light px-3 py-1.5 rounded-xl font-bold">
-          ⚡ Otomatisasi Real-time ERP
+          Otomatisasi Sistem
         </div>
       </div>
     </div>
@@ -43,9 +43,9 @@ ERP.Accounting = {
           <p class="text-xs text-green-600 font-semibold mt-0.5">Penjualan Kotor</p>
         </div>
         <div class="stat-card">
-          <p class="text-xs text-gray-dark font-medium">Total HPP Produksi (COGS)</p>
+          <p class="text-xs text-gray-dark font-medium">Total HPP Produksi</p>
           <p id="acc-total-cogs" class="text-xl font-extrabold text-amber-700 mt-1">Rp 0</p>
-          <p class="text-xs text-gray-dark font-medium mt-0.5">Dihitung dari BoM</p>
+          <p class="text-xs text-gray-dark font-medium mt-0.5">HPP Bahan Baku</p>
         </div>
         <div class="stat-card">
           <p class="text-xs text-gray-dark font-medium">Kewajiban Pajak PB1 (10%)</p>
@@ -65,38 +65,38 @@ ERP.Accounting = {
         <!-- Laporan Laba Rugi Card -->
         <div class="card p-5 lg:flex-1 space-y-4">
           <div class="flex justify-between items-center pb-3 border-b border-gray-light">
-            <h3 class="font-extrabold text-dark text-base">Laporan Laba Rugi (Income Statement)</h3>
-            <span class="text-xs text-gray-dark font-semibold">Periode Sesi Aktif</span>
+            <h3 class="font-extrabold text-dark text-base">Laporan Laba Rugi</h3>
+            <span class="text-xs text-gray-dark font-semibold">Periode Berjalan</span>
           </div>
 
           <div class="space-y-2 text-sm">
             <div class="flex justify-between items-center py-1">
-              <span class="text-dark font-semibold">1. Pendapatan Penjualan Makanan & Minuman</span>
+              <span class="text-dark font-semibold">1. Pendapatan Penjualan</span>
               <span id="pnl-revenue" class="font-bold text-dark">Rp 0</span>
             </div>
 
             <div class="flex justify-between items-center py-1 text-gray-dark pl-4 border-l-2 border-amber-300">
-              <span>Kurangi: Harga Pokok Penjualan (HPP Bahan Baku BoM)</span>
+              <span>Kurangi: Harga Pokok Penjualan (HPP)</span>
               <span id="pnl-cogs" class="font-semibold text-amber-800">- Rp 0</span>
             </div>
 
             <div class="flex justify-between items-center py-2 bg-gray-50 px-3 rounded-xl font-extrabold text-dark border border-gray-200">
-              <span>LABA KOTOR (Gross Profit)</span>
+              <span>LABA KOTOR</span>
               <span id="pnl-gross-profit" class="text-brand-red">Rp 0</span>
             </div>
 
             <div class="flex justify-between items-center py-1 text-gray-dark">
-              <span>+ Pendapatan Biaya Layanan (Service Charge 5%)</span>
+              <span>+ Pendapatan Biaya Layanan</span>
               <span id="pnl-service" class="font-semibold text-green-700">+ Rp 0</span>
             </div>
 
             <div class="flex justify-between items-center py-1 text-gray-dark">
-              <span>- Potongan Kerusakan Bahan Baku (Damaged Loss)</span>
+              <span>- Potongan Kerusakan Bahan Baku</span>
               <span id="pnl-damaged" class="font-semibold text-red-600">- Rp 0</span>
             </div>
 
             <div class="border-t-2 border-dark pt-3 flex justify-between items-center font-extrabold text-base">
-              <span class="text-dark">ESTIMASI LABA BERSIH (Net Profit)</span>
+              <span class="text-dark">ESTIMASI LABA BERSIH</span>
               <span id="pnl-net-profit" class="text-brand-red text-lg">Rp 0</span>
             </div>
           </div>
@@ -104,9 +104,9 @@ ERP.Accounting = {
 
         <!-- PB1 Tax Breakdown Card -->
         <div class="card p-5 lg:w-80 lg:flex-shrink-0 space-y-3 mt-4 lg:mt-0">
-          <h3 class="font-bold text-dark text-sm border-b border-gray-light pb-2">Analisis Pajak Restoran (PB1)</h3>
+          <h3 class="font-bold text-dark text-sm border-b border-gray-light pb-2">Analisis Pajak Restoran</h3>
           <p class="text-xs text-gray-dark leading-relaxed">
-            Sesuai rekomendasi <span class="font-bold text-dark">flow.md</span>, komponen Pajak Restoran (PB1 10%) dipisahkan secara otomatis dari pendapatan bersih agar laporan keuangan bersih & presisi.
+            Komponen Pajak Restoran (PB1 10%) dipisahkan secara otomatis dari pendapatan bersih untuk akurasi laporan keuangan.
           </p>
 
           <div class="bg-blue-50 border border-blue-200 rounded-xl p-3 space-y-2 text-xs">
@@ -131,10 +131,10 @@ ERP.Accounting = {
       <div class="card overflow-hidden">
         <div class="p-4 border-b border-gray-light flex items-center justify-between flex-wrap gap-2">
           <div>
-            <h3 class="font-bold text-dark text-sm">Jurnal Umum Otomatis (General Ledger)</h3>
-            <p class="text-xs text-gray-dark">Pencatatan ganda (Double-entry) terakumulasi dari seluruh modul</p>
+            <h3 class="font-bold text-dark text-sm">Buku Jurnal Umum</h3>
+            <p class="text-xs text-gray-dark">Pencatatan ganda (Double-entry) dari transaksi sistem</p>
           </div>
-          <span class="text-xs text-gray-dark bg-gray-50 px-2 py-1 rounded-lg border border-gray-light">Real-time ERP Audit Trail</span>
+          <span class="text-xs text-gray-dark bg-gray-50 px-2 py-1 rounded-lg border border-gray-light">Jurnal Terintegrasi</span>
         </div>
 
         <div class="overflow-x-auto">

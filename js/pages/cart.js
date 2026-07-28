@@ -40,7 +40,7 @@ ERP.Cart = {
       <div id="cart-empty" class="hidden text-center py-24">
         <div class="text-6xl mb-4">🛒</div>
         <p class="font-bold text-dark text-lg">Keranjang masih kosong</p>
-        <p class="text-sm text-gray-dark mt-1">Tambahkan menu yang ingin kamu pesan</p>
+        <p class="text-sm text-gray-dark mt-1">Silakan pilih menu dari katalog</p>
         <button id="to-menu-btn" class="btn-primary mt-5 px-8 py-3 text-sm rounded-xl">Lihat Menu</button>
       </div>
 
@@ -50,7 +50,7 @@ ERP.Cart = {
 
           <!-- Left: Items -->
           <div class="md:flex-1">
-            <h3 class="font-bold text-dark mb-3 text-sm">Pesanan Kamu</h3>
+            <h3 class="font-bold text-dark mb-3 text-sm">Daftar Pesanan</h3>
             <div id="cart-list" class="space-y-3"></div>
           </div>
 
@@ -64,16 +64,16 @@ ERP.Cart = {
                 <label class="delivery-opt selected" id="opt-pickup" for="radio-pickup">
                   <input type="radio" id="radio-pickup" name="delivery" value="pickup" checked class="mt-0.5" />
                   <div class="flex-1 min-w-0">
-                    <p class="font-bold text-sm text-dark">Self-Pickup 🏪</p>
-                    <p class="text-xs text-gray-dark">Ambil langsung di kasir</p>
+                    <p class="font-bold text-sm text-dark">Ambil Sendiri 🏪</p>
+                    <p class="text-xs text-gray-dark">Pengambilan di kasir restoran</p>
                   </div>
                   <span class="font-bold text-sm text-green-600 flex-shrink-0">Gratis</span>
                 </label>
                 <label class="delivery-opt" id="opt-delivery" for="radio-delivery">
                   <input type="radio" id="radio-delivery" name="delivery" value="delivery" class="mt-0.5" />
                   <div class="flex-1 min-w-0">
-                    <p class="font-bold text-sm text-dark">Delivery 🛵</p>
-                    <p class="text-xs text-gray-dark">Diantar ke lokasimu</p>
+                    <p class="font-bold text-sm text-dark">Layanan Antar 🛵</p>
+                    <p class="text-xs text-gray-dark">Pengiriman ke alamat tujuan</p>
                   </div>
                   <span class="font-bold text-sm text-brand-red flex-shrink-0">+${ERP.Utils.rupiah(ERP.DATA.DELIVERY_FEE)}</span>
                 </label>
@@ -84,7 +84,7 @@ ERP.Cart = {
             <div class="mt-4">
               <label class="text-sm font-bold text-dark block mb-1.5" for="order-note">Catatan Pesanan</label>
               <textarea id="order-note" rows="2"
-                placeholder="Misal: tidak pedas, tambah saos…"
+                placeholder="Contoh: tidak pedas, tanpa bawang..."
                 class="w-full rounded-xl border border-gray-light px-3 py-2.5 text-sm focus:outline-none focus:border-brand-red resize-none transition"></textarea>
             </div>
 

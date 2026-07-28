@@ -1,4 +1,4 @@
-﻿/**
+/**
  * pages/purchasing.js — Page: Modul Purchasing (Bagian Pembelian)
  *
  * Responsibilities:
@@ -24,11 +24,11 @@ ERP.Purchasing = {
     <div class="page-header">
       <div class="flex items-center justify-between flex-wrap gap-2">
         <div>
-          <p class="text-xs text-gray-dark font-medium">Pengadaan & Supplier (Purchasing)</p>
-          <h2 class="text-xl font-extrabold text-dark">Purchase Orders & Low Stock Alert</h2>
+          <p class="text-xs text-gray-dark font-medium">Pengadaan dan Supplier</p>
+          <h2 class="text-xl font-extrabold text-dark">Pesanan Pembelian</h2>
         </div>
         <button id="btn-open-po" class="btn-primary px-4 py-2 text-xs font-bold rounded-xl flex items-center gap-1.5 shadow-sm">
-          <span>📝</span> Buat Purchase Order (PO)
+          <span>📝</span> Buat Pesanan Pembelian
         </button>
       </div>
     </div>
@@ -41,15 +41,15 @@ ERP.Purchasing = {
 
       <!-- Supplier Comparison Grid -->
       <div class="card p-4 space-y-3">
-        <h3 class="font-bold text-dark text-sm">Perbandingan Harga Pemasok (Vendor Comparison)</h3>
+        <h3 class="font-bold text-dark text-sm">Daftar Harga Pemasok</h3>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3" id="supplier-comparison-grid"></div>
       </div>
 
       <!-- Purchase Orders Table -->
       <div class="card overflow-hidden">
         <div class="p-4 border-b border-gray-light flex items-center justify-between flex-wrap gap-2">
-          <h3 class="font-bold text-dark text-sm">Riwayat Purchase Order (PO)</h3>
-          <span class="text-xs text-gray-dark bg-gray-50 px-2 py-1 rounded-lg border border-gray-light">Terintegrasi Keuangan & Gudang</span>
+          <h3 class="font-bold text-dark text-sm">Riwayat Pesanan Pembelian</h3>
+          <span class="text-xs text-gray-dark bg-gray-50 px-2 py-1 rounded-lg border border-gray-light">Terintegrasi</span>
         </div>
         <div class="overflow-x-auto">
           <table class="orders-table">
@@ -77,8 +77,8 @@ ERP.Purchasing = {
       <div class="bg-white rounded-2xl max-w-md w-full p-5 flex flex-col shadow-2xl">
         <div class="flex justify-between items-center pb-3 border-b border-gray-light">
           <div>
-            <h3 class="font-extrabold text-lg text-dark">Buat Purchase Order Baru</h3>
-            <p class="text-xs text-gray-dark">Pilih vendor & barang yang dibutuhkan</p>
+            <h3 class="font-extrabold text-lg text-dark">Buat Pesanan Pembelian</h3>
+            <p class="text-xs text-gray-dark">Pilih pemasok dan bahan baku yang dibutuhkan</p>
           </div>
           <button id="btn-close-po" class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center font-bold text-gray-dark hover:bg-gray-200">✕</button>
         </div>
@@ -87,7 +87,7 @@ ERP.Purchasing = {
           <div>
             <label class="text-xs font-bold text-dark block mb-1">Pilih Pemasok</label>
             <select id="po-supplier-select" class="w-full text-xs p-2.5 rounded-xl border border-gray-light focus:outline-none focus:border-brand-red">
-              ${ERP.DATA.SUPPLIERS.map(s => `<option value="${s.id}">${s.name} (Lead Time: ${s.leadTimeDays} hr)</option>`).join('')}
+              ${ERP.DATA.SUPPLIERS.map(s => `<option value="${s.id}">${s.name} (Waktu Pengiriman: ${s.leadTimeDays} hari)</option>`).join('')}
             </select>
           </div>
 
@@ -106,7 +106,7 @@ ERP.Purchasing = {
 
         <div class="pt-2 border-t border-gray-light flex justify-end gap-2">
           <button id="btn-cancel-po" class="px-4 py-2 text-xs font-bold rounded-xl border border-gray-light text-gray-dark">Batal</button>
-          <button id="btn-submit-po" class="btn-primary px-5 py-2 text-xs font-bold rounded-xl">Kirim PO ke Pemasok</button>
+          <button id="btn-submit-po" class="btn-primary px-5 py-2 text-xs font-bold rounded-xl">Kirim Pesanan</button>
         </div>
       </div>
     </div>`;
@@ -148,7 +148,7 @@ ERP.Purchasing = {
       };
 
       ERP.STATE.purchaseOrders.unshift(newPo);
-      ERP.Utils.showToast(`Purchase Order ${newPo.id} berhasil diterbitkan! 📝`, '✅');
+      ERP.Utils.showToast(`Pesanan Pembelian ${newPo.id} berhasil diterbitkan.`, '✅');
       modal?.classList.add('hidden');
       this.render();
     });
@@ -165,7 +165,7 @@ ERP.Purchasing = {
     const itemSelect = document.getElementById('po-item-select');
     if (itemSelect && supp) {
       itemSelect.innerHTML = supp.items.map((it, idx) => `
-        <option value="${idx}">${it.name} - ${ERP.Utils.rupiah(it.price)} / ${it.unit}</option>
+        <option value="${idx}">${it.name} ${ERP.Utils.rupiah(it.price)} / ${it.unit}</option>
       `).join('');
     }
   },
@@ -196,7 +196,7 @@ ERP.Purchasing = {
       type: 'purchasing'
     });
 
-    ERP.Utils.showToast(`Barang ${po.id} diterima! Stok gudang bertambah. 📦`, '✅');
+    ERP.Utils.showToast(`Barang ${po.id} telah diterima.`, '✅');
     this.render();
   },
 
@@ -212,7 +212,7 @@ ERP.Purchasing = {
         <div class="bg-green-50 border border-green-200 rounded-2xl p-4 flex items-center justify-between text-green-800 text-xs">
           <div class="flex items-center gap-2">
             <span class="text-base">✅</span>
-            <span class="font-bold">Seluruh persediaan bahan baku dalam batas aman. Tidak ada reorder mendesak.</span>
+            <span class="font-bold">Seluruh persediaan bahan baku dalam batas aman.</span>
           </div>
         </div>`;
       } else {
@@ -220,9 +220,9 @@ ERP.Purchasing = {
         <div class="bg-red-50 border border-red-200 rounded-2xl p-4 space-y-2 text-xs">
           <div class="flex items-center gap-2 text-red-700 font-extrabold">
             <span class="text-base">🚨</span>
-            <span>PERINGATAN STOK MINIMUM (LOW-STOCK WARNING)</span>
+            <span>PEMBERITAHUAN BATAS STOK MINIMUM</span>
           </div>
-          <p class="text-gray-dark">Bahan berikut berada pada atau di bawah batas *Reorder Point*. Segera terbitkan Purchase Order:</p>
+          <p class="text-gray-dark">Bahan baku berikut berada di bawah batas persediaan minimum:</p>
           <div class="flex flex-wrap gap-2 pt-1">
             ${lowStockItems.map(m => `
               <span class="bg-white border border-red-300 text-red-700 font-bold px-3 py-1 rounded-xl shadow-sm">
@@ -241,7 +241,7 @@ ERP.Purchasing = {
       <div class="bg-gray-50 border border-gray-200 rounded-xl p-3 text-xs space-y-2">
         <div class="flex justify-between items-start">
           <p class="font-bold text-dark text-sm">${s.name}</p>
-          <span class="bg-blue-100 text-blue-700 text-[10px] font-bold px-2 py-0.5 rounded-full">Lead Time: ${s.leadTimeDays} hr</span>
+          <span class="bg-blue-100 text-blue-700 text-[10px] font-bold px-2 py-0.5 rounded-full">Waktu Pengiriman: ${s.leadTimeDays} hari</span>
         </div>
         <p class="text-gray-dark">📞 ${s.contact}</p>
         <div class="border-t border-gray-200 pt-2 space-y-1">
@@ -259,7 +259,7 @@ ERP.Purchasing = {
     const tbody = document.getElementById('po-table-body');
     if (tbody) {
       if (ERP.STATE.purchaseOrders.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" class="text-center py-6 text-xs text-gray-dark">Belum ada dokumen PO diterbitkan.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" class="text-center py-6 text-xs text-gray-dark">Belum ada dokumen pesanan diterbitkan.</td></tr>`;
         return;
       }
 
@@ -276,7 +276,7 @@ ERP.Purchasing = {
           </td>
           <td class="text-xs text-gray-dark">${po.date}</td>
           <td class="font-extrabold text-dark">${ERP.Utils.rupiah(po.total)}</td>
-          <td><span class="status-badge ${statusCls}">${isReceived ? '✅ Diterima (Received)' : '⏳ Terbit (Approved)'}</span></td>
+          <td><span class="status-badge ${statusCls}">${isReceived ? '✅ Diterima' : '⏳ Disetujui'}</span></td>
           <td>
             ${!isReceived ? `
               <button class="btn-success px-3 py-1.5 text-xs rounded-lg font-bold flex items-center gap-1" data-receive-id="${po.id}">
